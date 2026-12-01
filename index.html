@@ -236,7 +236,7 @@ const CHECKLIST = [
   { "s": "CONFIGURACIÓN DE NOMBRES CÁMARAS/DIR IP (2)", "t": "CONFIGURACION_DE_NOMBRES_CAMARAS_DIR_IP_2" },
   { "s": "PARAMETROS DE STREAM PPAL CÁMARAS", "t": "PARAMETROS_DE_STREAM_PPAL_CAMARAS" },
   { "s": "PARAMETROS DE SUB-STREAM CÁMARAS", "t": "PARAMETROS_DE_SUB_STREAM_CAMARAS" },
-  { "s": "PARAMETROS DE VIDEO CÁMARA ENTRADA FR", "t": "PARAMETROS_DE_VIDEO_CAMARA_FR" },
+  { "s": "PARAMETROS DE VIDEO CÁMARA ENTRADA FR1", "t": "PARAMETROS_DE_VIDEO_CAMARA_FR1" },
   { "s": "PARAMETROS DE VIDEO CÁMARA ENTRADA FR2", "t": "PARAMETROS_DE_VIDEO_CAMARA_FR2" },
   { "s": "PARAMETROS DE VIDEO CÁMARA GERENCIA", "t": "PARAMETROS_DE_VIDEO_CAMARA_GERENCIA" },
   { "s": "CONFIGURACIÓN AVANZADA DE AUDIO CÁMARA GERENCIA", "t": "CONFIGURACION_AVANZADA_DE_AUDIO_CAMARA_GERENCIA" },
@@ -558,7 +558,7 @@ const CHECKLIST = [
 const LEGACY_CHECKLIST_TOKENS = [
   "RACK_SISTEMA_CCTV_IP", "PLANO_FINAL_DE_EQUIPOS_CCTV_TIENDA", "VERSIÓN_DE_FIRMWARE_NVR", "CONFIGURACION_DE_RESOLUCION", "CONFIGURACION_DE_RED_LAN_1", "CONFIGURACION_DE_USUARIOS",
   "CONFIGURACION_DE_HORA_Y_REGION", "CONFIGURACION__DE_NTP", "OPCION_DE_ACTUALIZACION_DE_FIRMWARE_DESACTIVADO", "CONFIGURACION_DE_PUERTOS", "CONFIGURACION_DISCOS_DUROS", "CONFIGURACION_MODO_DE_ALMACENAMIENTO",
-  "CONFIGURACION_DE_NOMBRES_CAMARAS_DIR_IP", "CONFIGURACION_DE_NOMBRES_CAMARAS_DIR_IP_2", "PARAMETROS_DE_STREAM_PPAL_CAMARAS", "PARAMETROS_DE_SUB_STREAM_CAMARAS", "PARAMETROS_DE_VIDEO_CAMARA_FR", "PARAMETROS_DE_VIDEO_CAMARA_FR2", "PARAMETROS_DE_VIDEO_CAMARA_GERENCIA",
+  "CONFIGURACION_DE_NOMBRES_CAMARAS_DIR_IP", "CONFIGURACION_DE_NOMBRES_CAMARAS_DIR_IP_2", "PARAMETROS_DE_STREAM_PPAL_CAMARAS", "PARAMETROS_DE_SUB_STREAM_CAMARAS", "PARAMETROS_DE_VIDEO_CAMARA_FR1", "PARAMETROS_DE_VIDEO_CAMARA_FR2", "PARAMETROS_DE_VIDEO_CAMARA_GERENCIA",
   "CONFIGURACION_AVANZADA_DE_AUDIO_CAMARA_GERENCIA", "C1", "C2", "C3", "C4", "C5",
   "C6", "C7", "C8", "C9", "C10", "C11",
   "C12", "C13", "C14", "C15", "C16", "C17",
@@ -713,12 +713,13 @@ $('fileInputAvance').addEventListener('change', async (e) => {
         const saved = backup.stateByToken[item.t];
         if (saved) state[i] = { dataUrl: saved.dataUrl || null, skipped: !!saved.skipped };
       });
-      // Alias por compatibilidad: avances guardados con una versión intermedia
-      // donde la casilla se llamaba FR1. Si FR quedó vacía, se toma de FR1.
-      const idxFR = CHECKLIST.findIndex(it => it.t === 'PARAMETROS_DE_VIDEO_CAMARA_FR');
-      const savedFR1 = backup.stateByToken['PARAMETROS_DE_VIDEO_CAMARA_FR1'];
-      if (idxFR >= 0 && savedFR1 && !state[idxFR].dataUrl && !state[idxFR].skipped){
-        state[idxFR] = { dataUrl: savedFR1.dataUrl || null, skipped: !!savedFR1.skipped };
+      // Alias por compatibilidad: los avances guardados cuando la casilla se
+      // llamaba "ENTRADA FR" traen la foto bajo el token PARAMETROS_DE_VIDEO_CAMARA_FR.
+      // Hoy esa casilla es FR1, así que si FR1 quedó vacía se toma de ese token.
+      const idxFR1 = CHECKLIST.findIndex(it => it.t === 'PARAMETROS_DE_VIDEO_CAMARA_FR1');
+      const savedFR = backup.stateByToken['PARAMETROS_DE_VIDEO_CAMARA_FR'];
+      if (idxFR1 >= 0 && savedFR && !state[idxFR1].dataUrl && !state[idxFR1].skipped){
+        state[idxFR1] = { dataUrl: savedFR.dataUrl || null, skipped: !!savedFR.skipped };
       }
     } else if (backup.state){
       // Formato antiguo (por posición). Para no desalinear las fotos si el
